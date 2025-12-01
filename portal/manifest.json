@@ -1,0 +1,20 @@
+{
+  "name": "The Logos Metaverse",
+  "short_name": "Logos",
+  "description": "Shared universe living simulation based on 0! = 1",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#1a1a2e",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/assets/logos-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["education", "games", "science"]
+}
+

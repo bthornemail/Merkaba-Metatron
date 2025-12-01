@@ -1,0 +1,50 @@
+/**
+ * Merkaba-Metatron
+ * TypeScript Client for Epistemic Observability Engine
+ *
+ * Provides:
+ * - EOE JSON-RPC client for exceptional Lie group operations
+ * - BQF transformation pipeline for dimensional progression
+ * - Type-safe integration with Racket backend
+ */
+
+// Client
+export { EOEClient, EOEClientConfig } from './client/eoe-client';
+
+// Transformers
+export {
+  BQFTransformer,
+  Dimension,
+  BQFSignature,
+  BQFForm,
+  DataInstance,
+  TransformedData
+} from './transformers/bqf-transformer';
+
+// Types
+export {
+  E8Point,
+  E8SimpleRoot,
+  F4Point,
+  F4Distance,
+  Cell24Render,
+  E7Vector56,
+  E7GenerationDistance,
+  Octonion,
+  UKStateUpdate,
+  OctonionProduct,
+  H4ZoomResult,
+  Cell600Render,
+  QStarResult,
+  SemanticResolution,
+  SemanticRegistration,
+  RoleAudit,
+  ZKProof,
+  ZKCanonicalizationResult,
+  ZKVerificationResult,
+  JSONRPCRequest,
+  JSONRPCResponse,
+  AccessGrant,
+  HealthStatus,
+  Metrics
+} from './types/eoe-types';
