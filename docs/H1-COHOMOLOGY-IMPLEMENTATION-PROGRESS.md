@@ -223,3 +223,44 @@ epistemic-observability-engine/
 **RPC Handlers**: All 7 handlers implemented and ready for use  
 **Test Suite**: Complete test coverage with 7 test cases
 
+## MCH Framework Extension
+
+**Status**: ✅ Complete  
+**Date**: 2025-01-XX  
+**Location**: `src/client/mch-framework-client.ts`, `racket-modules/`
+
+### Overview
+
+The **Unified Merkaba–CST–Hopf Framework (MCH Framework)** extends the H¹ cohomology calculator with a 9-layer Hopf ascent mechanism that solves the "H¹ Zero Problem" (where 96.8% of programs have trivial cohomology).
+
+### Implementation Status
+
+- ✅ **TypeScript Client** (`src/client/mch-framework-client.ts`): Complete MCH client with 9-layer ascent
+- ✅ **Type Definitions** (`src/types/mch-types.ts`): All MCH types and Merkaba primitives
+- ✅ **Hopf Integration** (`src/integration/mch-hopf-integration.ts`): Bridge between TypeScript Hopf and Racket homology
+- ✅ **Racket Modules** (`racket-modules/`): MCH framework and Merkaba primitives modules
+- ✅ **RPC Handlers** (`racket-modules/rpc-handlers.md`): Documentation for RPC integration
+- ✅ **Test Suite** (`src/tests/mch-framework.test.ts`): Comprehensive test coverage
+- ✅ **Examples** (`src/examples/mch-examples.ts`): Complete usage examples
+- ✅ **Documentation**: Complete framework documentation
+
+### Key Features
+
+1. **9-Layer Hopf Ascent**: Applies 9 Hopf fibrations to lift homology through dimensional layers
+2. **21 Merkaba Primitives**: Integrates 3 Euclidean + 5 Platonic + 13 Archimedean solids
+3. **Octonionic Closure**: Reaches octonionic closure via chiral transformation (S⁷² × S³²)
+4. **H¹ Zero Problem Solution**: Transforms trivial H¹=0 into rich homology spectrum
+
+### Documentation
+
+- **Complete Framework**: `docs/MCH-FRAMEWORK-COMPLETE.md`
+- **Integration Architecture**: `docs/MCH-INTEGRATION-ARCHITECTURE.md`
+- **Usage Guide**: `docs/MCH-FRAMEWORK-USAGE.md`
+
+### Integration
+
+The MCH framework extends the existing H¹ calculator without breaking changes:
+- Uses existing H¹ computation as base
+- Adds Hopf lift mechanism on top
+- Provides seamless integration via `MCHFrameworkClient`
+

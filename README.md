@@ -48,19 +48,26 @@ Merkaba-Metatron/
 ├── docs/
 │   ├── INTEGRATION-GUIDE.md           ✅ Integration patterns
 │   ├── Polynomial Identity Structure.md ✅ Polynomial identity docs
-│   └── MIGRATION_TO_POLYNOMIAL_IDENTITY.md ✅ Migration guide
+│   ├── MIGRATION_TO_POLYNOMIAL_IDENTITY.md ✅ Migration guide
+│   ├── MCH-FRAMEWORK-COMPLETE.md      ✅ MCH framework documentation
+│   ├── MCH-INTEGRATION-ARCHITECTURE.md ✅ MCH integration design
+│   └── MCH-FRAMEWORK-USAGE.md         ✅ MCH usage guide
 ├── src/
 │   ├── client/
-│   │   └── eoe-client.ts              ✅ EOE JSON-RPC client
+│   │   ├── eoe-client.ts              ✅ EOE JSON-RPC client
+│   │   ├── h1-cohomology-client.ts    ✅ H¹ cohomology client
+│   │   └── mch-framework-client.ts    ✅ MCH framework client
 │   ├── transformers/
 │   │   └── bqf-transformer.ts         ✅ BQF transformations
 │   ├── projectors/
 │   │   ├── nsphere-projector.ts       ✅ N-sphere projections
 │   │   └── polytope-decomposer.ts     ✅ Polytope decomposition
 │   ├── integration/
-│   │   └── metaverse-engine.ts        ✅ Unified API
+│   │   ├── metaverse-engine.ts        ✅ Unified API
+│   │   └── mch-hopf-integration.ts    ✅ MCH Hopf integration
 │   ├── examples/
 │   │   ├── complete-pipeline-example.ts ✅ Usage examples
+│   │   ├── mch-examples.ts            ✅ MCH framework examples
 │   │   └── README.md                  ✅ Examples documentation
 │   └── tests/                          ✅ Comprehensive test suites
 └── portal/                             ✅ W3C Web Portal

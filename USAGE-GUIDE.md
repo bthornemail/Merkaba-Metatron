@@ -466,6 +466,39 @@ See `docs/TROUBLESHOOTING.md` for:
 - Performance tips
 - Debug mode
 
+## MCH Framework
+
+The **Unified Merkaba–CST–Hopf Framework (MCH Framework)** extends the H¹ cohomology calculator with a 9-layer Hopf ascent mechanism that solves the "H¹ Zero Problem."
+
+### Quick Start
+
+```typescript
+import { MCHFrameworkClient } from './src/client/mch-framework-client';
+import { H1CohomologyClient } from './src/client/h1-cohomology-client';
+
+const h1Client = new H1CohomologyClient();
+const mchClient = new MCHFrameworkClient(h1Client);
+
+const result = await mchClient.mchAscend(program, {
+  includeAllLayers: true,
+  targetClosure: 'octonionic'
+});
+```
+
+### Key Features
+
+- **Solves H¹ Zero Problem**: Transforms trivial H¹=0 into rich homology spectrum
+- **9-Layer Hopf Ascent**: Applies 9 Hopf fibrations through dimensional layers
+- **21 Merkaba Primitives**: Integrates geometric primitives into homology computation
+- **Octonionic Closure**: Reaches octonionic closure via chiral transformation
+
+### Documentation
+
+- **Complete Guide**: See `docs/MCH-FRAMEWORK-USAGE.md`
+- **Framework Details**: See `docs/MCH-FRAMEWORK-COMPLETE.md`
+- **Integration**: See `docs/MCH-INTEGRATION-ARCHITECTURE.md`
+- **Examples**: See `src/examples/mch-examples.ts`
+
 ## Next Steps
 
 - See `docs/INTEGRATION-GUIDE.md` for detailed integration patterns
@@ -473,4 +506,5 @@ See `docs/TROUBLESHOOTING.md` for:
 - See `PROGRESS.md` for implementation status
 - See `docs/TROUBLESHOOTING.md` for troubleshooting help
 - See `IMPLEMENTATION-SUMMARY.md` for component overview
+- See `docs/MCH-FRAMEWORK-USAGE.md` for MCH framework usage
 

@@ -22,6 +22,48 @@ export {
   ValidationResult
 } from './client/h1-cohomology-client';
 
+// MCH Framework
+export {
+  MCHFrameworkClient
+} from './client/mch-framework-client';
+export {
+  MerkabaPrimitive,
+  HopfFibrationType,
+  MCHResult,
+  MCHOptions,
+  BettiNumbers,
+  BettiChange,
+  HopfLayerResult,
+  OctonionicClosure,
+  ChiralTransformation,
+  getMerkabaPrimitiveMetadata,
+  getPrimitivesForLayer,
+  MERKABA_PRIMITIVES
+} from './types/mch-types';
+export {
+  applyHopfLiftToComplex,
+  mapHopfToHomology,
+  getHopfFibrationTypeForLayer,
+  computeChiralTransformation,
+  applyMerkabaPrimitive
+} from './integration/mch-hopf-integration';
+
+// MCH Utilities
+export {
+  formatBettiNumbers,
+  totalBettiNumbers,
+  hasOctonionicClosure,
+  getImprovementRatio,
+  getPrimitivesAtLayer,
+  getBettiAtLayer,
+  getBettiChangeBetweenLayers,
+  getMCHSummary,
+  formatMCHResult,
+  validateMCHResult,
+  compareMCHResults,
+  getPrimitiveStatistics
+} from './utils/mch-helpers';
+
 // Transformers
 export {
   BQFTransformer,
