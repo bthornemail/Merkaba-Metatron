@@ -21,6 +21,24 @@ export {
   TransformedData
 } from './transformers/bqf-transformer';
 
+// Projectors
+export {
+  NSphereProjector,
+  NSpherePoint,
+  ProjectionResult,
+  EmbeddingResult
+} from './projectors/nsphere-projector';
+
+export {
+  PolytopeDecomposer,
+  PlatonicSolid,
+  Polytope,
+  PolytopeVertex,
+  PolytopeFace,
+  PolytopeEdge,
+  DecompositionResult
+} from './projectors/polytope-decomposer';
+
 // Types
 export {
   E8Point,
