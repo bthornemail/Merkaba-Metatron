@@ -281,3 +281,8 @@ export async function runAllExamples() {
   }
 }
 
+// Run examples if this file is executed directly
+if (require.main === module) {
+  runAllExamples().catch(console.error);
+}
+

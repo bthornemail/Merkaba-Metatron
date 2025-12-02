@@ -12,6 +12,7 @@
     "test": "jest",
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage",
+    "test:examples": "ts-node src/examples/complete-pipeline-example.ts",
     "lint": "eslint src --ext .ts",
     "clean": "rm -rf dist portal/dist"
   },
