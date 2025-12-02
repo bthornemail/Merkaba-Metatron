@@ -10,6 +10,17 @@
 
 // Client
 export { EOEClient, EOEClientConfig } from './client/eoe-client';
+export {
+  H1CohomologyClient,
+  Binding,
+  BindingAlgebra,
+  ScopeTopology,
+  CechComplex,
+  ChainComplex,
+  CohomologyResult,
+  CyclomaticComplexity,
+  ValidationResult
+} from './client/h1-cohomology-client';
 
 // Transformers
 export {
@@ -47,6 +58,9 @@ export {
   TransformationPipeline
 } from './integration/metaverse-engine';
 
+// Demo
+export { MetaverseDemo } from './demo/metaverse-demo';
+
 // Types
 export {
   E8Point,
@@ -74,3 +88,36 @@ export {
   HealthStatus,
   Metrics
 } from './types/eoe-types';
+
+// Utilities
+export {
+  inferDimension,
+  coordsToArray,
+  arrayToCoords,
+  computeNorm,
+  normalize,
+  padToDimension,
+  e8ToArray,
+  e8ToCoords,
+  nSphereToCoords,
+  distance,
+  interpolate,
+  validateDimension,
+  dimensionToNumber,
+  numberToDimension
+} from './utils/coordinate-helpers';
+
+export {
+  MerkabaError,
+  EOEServerError,
+  EOETimeoutError,
+  DimensionMismatchError,
+  InvalidCoordinateError,
+  TransformationError,
+  PolytopeError,
+  isMerkabaError,
+  isEOEServerError,
+  formatError,
+  safeAsync,
+  retryWithBackoff
+} from './utils/error-handling';

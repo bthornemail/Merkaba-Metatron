@@ -13,6 +13,8 @@
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage",
     "test:examples": "ts-node src/examples/complete-pipeline-example.ts",
+    "demo": "ts-node src/demo/metaverse-demo.ts",
+    "example:h1": "ts-node src/examples/h1-cohomology-example.ts",
     "lint": "eslint src --ext .ts",
     "clean": "rm -rf dist portal/dist"
   },
