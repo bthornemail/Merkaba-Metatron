@@ -39,6 +39,14 @@ export {
   DecompositionResult
 } from './projectors/polytope-decomposer';
 
+// Integration
+export {
+  MetaverseEngine,
+  MetaverseEngineConfig,
+  MetaverseState,
+  TransformationPipeline
+} from './integration/metaverse-engine';
+
 // Types
 export {
   E8Point,
