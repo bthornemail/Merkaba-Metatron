@@ -61,6 +61,13 @@ export {
 // Demo
 export { MetaverseDemo } from './demo/metaverse-demo';
 
+// Validation
+export {
+  SystemHealthChecker,
+  SystemHealth,
+  HealthCheckResult
+} from './validation/system-health';
+
 // Types
 export {
   E8Point,
