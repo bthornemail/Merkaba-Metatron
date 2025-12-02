@@ -294,7 +294,7 @@ export class H1CohomologyClient {
     const request: JSONRPCRequest = {
       jsonrpc: '2.0',
       id,
-      method: `h1.${method}`,
+      method: `h1.${method}`,  // Method names are already in snake_case
       params
     };
 
