@@ -1,0 +1,187 @@
+# H¹ Cohomology Calculator Implementation Progress
+
+**Status**: 🚧 In Progress (Phase 1-2 Complete)  
+**Date**: 2025-01-XX  
+**Location**: `epistemic-observability-engine/substrate-cohomology/`
+
+## Overview
+
+Implementation of the H¹ Cohomology Calculator in Racket to validate the computational-scheme-theory hypothesis:
+
+```
+H¹(X_Comp, O_Comp) = V(G) - k
+```
+
+## Implementation Status
+
+### ✅ Phase 1: Foundation (Week 8) - COMPLETE
+
+**Module**: `binding-algebra.rkt` ✅
+- ✅ R5RS parser for binding extraction
+- ✅ Support for `define`, `lambda`, `let`, `letrec`, `let*`
+- ✅ Binding dependency graph construction
+- ✅ Commutative ring structure mapping
+- ✅ E8 embedding of bindings
+- ✅ **Status**: Compiles successfully
+
+**Key Functions**:
+- `parse-r5rs-code`: Parse R5RS code (string or list) to extract bindings
+- `extract-binding-algebra`: Extract binding algebra from R5RS code
+- `binding-algebra->ring`: Convert bindings to commutative ring
+- `scope-topology->e8-embedding`: Map bindings to E8 lattice points
+
+### ✅ Phase 2: Topology (Week 9) - COMPLETE
+
+**Module**: `scope-topology.rkt` ✅
+- ✅ Scope topology construction from bindings
+- ✅ Zariski open set creation (D(f) = scope where binding f is visible)
+- ✅ Open cover generation
+- ✅ Intersection computation
+- ✅ **Status**: Compiles successfully
+
+**Key Functions**:
+- `build-scope-topology`: Build scope topology from bindings
+- `scope-cover`: Create open cover of scope regions
+- `zariski-open-set`: Create Zariski open set for binding
+- `scope-intersection`: Compute intersections of open sets
+
+### ⏳ Phase 3: Complex (Week 10) - IN PROGRESS
+
+**Module**: `cech-complex.rkt` ⏳
+- [ ] Čech complex construction from scope cover
+- [ ] Nerve computation (N(U))
+- [ ] Simplex generation from intersections
+- [ ] **Status**: Not started
+
+### 📋 Phase 4: Chains (Week 11) - PLANNED
+
+**Module**: `chain-complex.rkt` 📋
+- [ ] Chain complex construction (C₀, C₁, C₂)
+- [ ] Boundary map implementation (δⁿ: Cₙ → Cₙ₋₁)
+- [ ] Incidence matrix computation
+- [ ] **Status**: Not started
+
+### 📋 Phase 5: Cohomology (Week 12) - PLANNED
+
+**Module**: `cohomology.rkt` 📋
+- [ ] Kernel computation (ker(δ¹))
+- [ ] Image computation (im(δ⁰))
+- [ ] H¹ calculation (H¹ = ker(δ¹)/im(δ⁰))
+- [ ] Betti number computation
+- [ ] **Status**: Not started
+
+### 📋 Phase 6: Validation (Week 13) - PLANNED
+
+**Module**: `validation.rkt` 📋
+- [ ] Cyclomatic complexity V(G) computation
+- [ ] Hypothesis validation (H¹ = V(G) - k)
+- [ ] Test corpus validation
+- [ ] **Status**: Not started
+
+## Module Structure
+
+```
+epistemic-observability-engine/
+└── substrate-cohomology/
+    ├── info.rkt                    ✅ Package info
+    ├── binding-algebra.rkt         ✅ R5RS → commutative ring
+    ├── scope-topology.rkt          ✅ Scope graph construction
+    ├── cech-complex.rkt            ⏳ Čech complex builder
+    ├── chain-complex.rkt           📋 Chain complexes
+    ├── cohomology.rkt              📋 H¹ computation
+    └── validation.rkt              📋 V(G) - k validation
+```
+
+## Integration Points
+
+### ✅ EOE Substrate Core
+- Uses `substrate-core/kernel.rkt` patterns (CBS operations)
+- Implements custom R5RS parser for binding extraction
+
+### ✅ EOE Geometry
+- Uses `substrate-geometry/e8.rkt` for E8 point structure
+- Maps bindings to E8 lattice points via deterministic hash
+
+### ⏳ EOE Weyl (Future)
+- Will use `substrate-geometry/weyl.rkt` for canonicalization
+- Will use Weyl reflections for scope symmetry analysis
+
+## Test Cases
+
+### Simple Case: No Loops
+```scheme
+(define (factorial n)
+  (if (= n 0)
+      1
+      (* n (factorial (- n 1)))))
+```
+**Expected**: H¹ = 0 (no loops in scope graph)
+
+### Loop Case: Single Loop
+```scheme
+(define (loop x)
+  (if (> x 0)
+      (loop (- x 1))
+      x))
+```
+**Expected**: H¹ = V(G) - k = 1 - k
+
+## Next Steps
+
+1. **Complete Phase 3**: Implement `cech-complex.rkt`
+   - Build nerve N(U) from open cover
+   - Generate simplices from intersections
+   - Test with simple scope topologies
+
+2. **Complete Phase 4**: Implement `chain-complex.rkt`
+   - Build chain complexes C₀, C₁, C₂
+   - Implement boundary maps
+   - Compute incidence matrices
+
+3. **Complete Phase 5**: Implement `cohomology.rkt`
+   - Compute kernels and images
+   - Calculate H¹ cohomology
+   - Compute Betti numbers
+
+4. **Complete Phase 6**: Implement `validation.rkt`
+   - Compute cyclomatic complexity
+   - Validate hypothesis
+   - Test on corpus
+
+5. **RPC Integration**: Add handlers to `rpc/handlers.rkt`
+   - `handle-rpc-extract-binding-algebra`
+   - `handle-rpc-build-scope-topology`
+   - `handle-rpc-build-cech-complex`
+   - `handle-rpc-compute-h1`
+   - `handle-rpc-validate-hypothesis`
+
+## Files Created
+
+- ✅ `substrate-cohomology/info.rkt` - Package definition
+- ✅ `substrate-cohomology/binding-algebra.rkt` - Binding extraction (195 lines)
+- ✅ `substrate-cohomology/scope-topology.rkt` - Scope topology (95 lines)
+
+## Compilation Status
+
+- ✅ `binding-algebra.rkt` - Compiles successfully
+- ✅ `scope-topology.rkt` - Compiles successfully
+
+## Dependencies
+
+- `base` - Racket base language
+- `math-lib` - Mathematical operations (for future phases)
+- `math/number-theory` - Exact arithmetic (for future phases)
+- `rackunit-lib` - Testing (for future phases)
+- `typed-racket-lib` - Typed Racket (for future phases)
+
+## References
+
+- `docs/H1-COHOMOLOGY-DESIGN.md` - Complete design specification
+- `src/client/h1-cohomology-client.ts` - TypeScript API contract
+- `05-IMPLEMENTATION-DECISIONS.md` - Racket decision rationale
+
+---
+
+**Progress**: 2/6 phases complete (33%)  
+**Next**: Implement Čech complex construction (Phase 3)
+

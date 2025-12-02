@@ -254,3 +254,6 @@ The goal is to implement a **modular testing framework** that validates the n-sp
 - **[FINAL-STATUS.md](FINAL-STATUS.md)** - Final status report
 - **[docs/CLI-REFERENCE.md](docs/CLI-REFERENCE.md)** - CLI command reference
 - **[docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)** - Troubleshooting guide
+- **[NEXT-PRIORITIES.md](NEXT-PRIORITIES.md)** - Next implementation priorities
+- **[meta-log-nsphere.el](meta-log-nsphere.el)** - Geometric vocabulary extension for meta-log
+- **[docs/GEOMETRIC-VOCABULARY-IMPLEMENTATION.md](docs/GEOMETRIC-VOCABULARY-IMPLEMENTATION.md)** - Geometric vocabulary implementation guide

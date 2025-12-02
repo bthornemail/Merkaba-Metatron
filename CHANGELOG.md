@@ -5,6 +5,18 @@ All notable changes to the Merkaba-Metatron project.
 ## [Unreleased]
 
 ### Added
+- ✅ **H¹ Cohomology Calculator - Foundation** (`epistemic-observability-engine/substrate-cohomology/`)
+  - Binding algebra extractor (`binding-algebra.rkt`) - R5RS parser, binding extraction, E8 embedding
+  - Scope topology builder (`scope-topology.rkt`) - Zariski open sets, scope cover, intersections
+  - Progress documentation (`docs/H1-COHOMOLOGY-IMPLEMENTATION-PROGRESS.md`)
+  - Remaining: Čech complex, chain complex, cohomology, validation modules
+- ✅ **Geometric Vocabulary Extension** (`meta-log-nsphere.el`)
+  - Emacs Lisp module for geometric natural language interface
+  - Natural language patterns for dimensional operations, BQF transformations, exceptional Lie groups
+  - M-expression commands: `projectDimension`, `applyBQF`, `decomposePlatonic`, `canonicalizeE8`, `projectToF4`
+  - EOE JSON-RPC client integration with error handling
+  - Interactive commands for user-friendly geometric operations
+  - Complete documentation (`docs/GEOMETRIC-VOCABULARY-IMPLEMENTATION.md`)
 - ✅ **CLI Tool** (`src/cli/merkaba-cli.ts`)
   - Command-line interface for common operations
   - Health check, demo, transform, project, decompose commands
