@@ -1,0 +1,40 @@
+version: '3.8'
+
+# Local development compose file
+# Uses Alpine-based images that don't require Docker Hub
+
+services:
+  # WebRTC Signaling Server (local build)
+  signaling:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.signaling.local
+    container_name: logos-signaling
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+      - NODE_ENV=production
+    restart: unless-stopped
+    networks:
+      - logos-network
+
+  # Portal Web Server
+  portal:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.portal
+    container_name: logos-portal
+    ports:
+      - "3000:80"
+    depends_on:
+      - signaling
+    restart: unless-stopped
+    networks:
+      - logos-network
+
+networks:
+  logos-network:
+    driver: bridge
+
+

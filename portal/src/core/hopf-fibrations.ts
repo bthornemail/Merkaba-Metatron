@@ -152,3 +152,4 @@ export const HOPF_FIBRATIONS = [
   { name: 'point → ∞', description: 'Projective completion' },
 ];
 
+

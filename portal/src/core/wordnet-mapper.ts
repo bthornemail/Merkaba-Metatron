@@ -50,7 +50,6 @@ const GEOMETRIC_TERMS: Record<string, FanoPoint> = {
   'dodecahedron': 'e3',
   'icosahedron': 'e3',
   'truncated': 'e3',
-  'snub': 'e3',
   
   // Operations
   'create': 'e4',
@@ -59,10 +58,10 @@ const GEOMETRIC_TERMS: Record<string, FanoPoint> = {
   'transform': 'e4',
   'operation': 'e4',
   'apply': 'e4',
-  'truncate': 'e5',
-  'dual': 'e5',
-  'snub': 'e5',
-  'rectify': 'e5',
+  'truncate': 'e1',
+  'dual': 'e2',
+  'snub': 'e4',  // e1 * e2 = e4
+  'rectify': 'e1',
   
   // Attributes
   'golden': 'e6',
@@ -169,6 +168,7 @@ export interface GeometricCommand {
   target: string;
   attributes: string[];
   alternation: AlternationType;
+  geometricOp?: 'truncate' | 'dual' | 'snub' | 'rectify';
 }
 
 export function parseGeometricCommand(phrase: string): GeometricCommand {
@@ -191,21 +191,77 @@ export function parseGeometricCommand(phrase: string): GeometricCommand {
     }
   }
   
-  // Find target (polyhedron name)
-  const polyhedra = [
-    'tetrahedron', 'cube', 'octahedron', 'dodecahedron', 'icosahedron',
-    'truncated-tetrahedron', 'cuboctahedron', 'truncated-cube',
-    'truncated-octahedron', 'rhombicuboctahedron', 'truncated-cuboctahedron',
-    'icosidodecahedron', 'truncated-dodecahedron', 'truncated-icosahedron',
-    'rhombicosidodecahedron', 'truncated-icosidodecahedron',
-    'snub-cube', 'snub-dodecahedron'
-  ];
+  // Find target (polyhedron name) - expanded list with variations
+  const polyhedraMap: Record<string, string> = {
+    // Full names
+    'tetrahedron': 'tetrahedron',
+    'cube': 'cube',
+    'octahedron': 'octahedron',
+    'dodecahedron': 'dodecahedron',
+    'icosahedron': 'icosahedron',
+    'truncated-tetrahedron': 'truncated-tetrahedron',
+    'cuboctahedron': 'cuboctahedron',
+    'truncated-cube': 'truncated-cube',
+    'truncated-octahedron': 'truncated-octahedron',
+    'rhombicuboctahedron': 'rhombicuboctahedron',
+    'truncated-cuboctahedron': 'truncated-cuboctahedron',
+    'icosidodecahedron': 'icosidodecahedron',
+    'truncated-dodecahedron': 'truncated-dodecahedron',
+    'truncated-icosahedron': 'truncated-icosahedron',
+    'rhombicosidodecahedron': 'rhombicosidodecahedron',
+    'truncated-icosidodecahedron': 'truncated-icosidodecahedron',
+    'snub-cube': 'snub-cube',
+    'snub-dodecahedron': 'snub-dodecahedron',
+    // Short names and variations
+    'tetra': 'tetrahedron',
+    'hexahedron': 'cube',
+    'hexa': 'cube',
+    'octa': 'octahedron',
+    'dodeca': 'dodecahedron',
+    'icosa': 'icosahedron',
+    'truncated-tetra': 'truncated-tetrahedron',
+    'truncated-octa': 'truncated-octahedron',
+    'truncated-dodeca': 'truncated-dodecahedron',
+    'truncated-icosa': 'truncated-icosahedron',
+    'snubbed-cube': 'snub-cube',
+    'snubbed-dodecahedron': 'snub-dodecahedron',
+    'snubbed-dodeca': 'snub-dodecahedron'
+  };
   
   let target = 'point';
+  let foundOperation: string | null = null;
+  
+  // Check for geometric operations first
+  const operationKeywords: Record<string, string> = {
+    'truncate': 'truncate',
+    'truncated': 'truncate',
+    'dual': 'dual',
+    'snub': 'snub',
+    'snubbed': 'snub',
+    'rectify': 'rectify',
+    'rectified': 'rectify'
+  };
+  
   for (const word of words) {
-    if (polyhedra.includes(word)) {
-      target = word;
-      break;
+    // Check for operations
+    if (operationKeywords[word]) {
+      foundOperation = operationKeywords[word];
+    }
+    // Check for polyhedra
+    if (polyhedraMap[word]) {
+      target = polyhedraMap[word];
+    }
+  }
+  
+  // If operation found but no target, try to infer from context
+  if (foundOperation && target === 'point') {
+    // Look for common patterns like "truncated cube" or "snub dodecahedron"
+    for (let i = 0; i < words.length - 1; i++) {
+      const combined = `${words[i]}-${words[i+1]}`;
+      if (polyhedraMap[combined]) {
+        target = polyhedraMap[combined];
+        break;
+      }
     }
   }
   
@@ -222,7 +278,8 @@ export function parseGeometricCommand(phrase: string): GeometricCommand {
     operation,
     target,
     attributes,
-    alternation
+    alternation,
+    geometricOp: foundOperation as 'truncate' | 'dual' | 'snub' | 'rectify' | undefined
   };
 }
 

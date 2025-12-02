@@ -117,9 +117,15 @@ import { parseGeometricCommand, GeometricCommand } from './wordnet-mapper';
 import { measureRegimeFromOctonion } from './universal-constants';
 import { fanoPointToOctonion, octonionMultiply, normalizeOctonion } from './octonions';
 import { hopfS7ToS4 } from './hopf-fibrations';
+import { applyGeometricOperation } from './geometric-operations';
+import { getPolyhedronData } from './polyhedra-data';
+import { Ket, ketFromArray } from './quantum';
 
 // Current state (simplified)
 let currentState = 'point';
+
+// Store transformed polyhedra
+const transformedPolyhedra: Record<string, any> = {};
 
 // Map solid names to octonions (simplified)
 const SOLID_TO_OCTONION: Record<string, number[]> = {
@@ -169,9 +175,20 @@ export async function speakToLogos(input: string): Promise<LogosResponse> {
   // TypeScript fallback implementation
   const command = parseGeometricCommand(input);
   
+  // Apply geometric operations if specified
+  let finalState = command.target;
+  if (command.geometricOp && command.target !== 'point') {
+    const result = applyGeometricOperation(command.target, command.geometricOp);
+    if (result) {
+      finalState = result.name;
+      // Store transformed polyhedron data
+      transformedPolyhedra[result.name] = result;
+    }
+  }
+  
   // Update state based on command
   if (command.operation === 'create' || command.operation === 'transform') {
-    currentState = command.target;
+    currentState = finalState;
   }
   
   // Convert state to octonion
@@ -190,12 +207,20 @@ export async function speakToLogos(input: string): Promise<LogosResponse> {
   // Measure regime
   const regime = measureRegimeFromOctonion(normalized);
   
+  // Convert state to quantum ket for waveform (reuse stateOct from above)
+  const waveform = ketFromArray([
+    stateOct.a0, stateOct.a1, stateOct.a2, stateOct.a3,
+    stateOct.a4, stateOct.a5, stateOct.a6, stateOct.a7
+  ]).normalize();
+  
   // Generate output
   const output = {
     polyhedron: currentState,
     quaternion,
     regime,
-    attributes: command.attributes
+    attributes: command.attributes,
+    waveform: waveform.toProbabilityArray(),
+    geometricOp: command.geometricOp
   };
   
   return {

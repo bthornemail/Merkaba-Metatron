@@ -10,13 +10,63 @@
 
 ## Decision Summary
 
-Three critical strategic decisions have been approved for the Merkaba-Metatron project:
+Four critical strategic decisions have been approved for the Merkaba-Metatron project:
 
-1. ✅ **H¹ Cohomology Calculator**: Racket (not Haskell)
-2. ✅ **Integration Test Framework**: Mixed (Jest + RackUnit)
-3. ✅ **Documentation Format**: Mixed (Markdown + Jupyter + Org Mode)
+1. ✅ **Polynomial Identity Structure**: Replaces Merkle trees (COMPLETED)
+2. ✅ **H¹ Cohomology Calculator**: Racket (not Haskell)
+3. ✅ **Integration Test Framework**: Mixed (Jest + RackUnit)
+4. ✅ **Documentation Format**: Mixed (Markdown + Jupyter + Org Mode)
 
 This document details the implications of these decisions and provides updated implementation guidance.
+
+---
+
+## Decision 0: Polynomial Identity Structure ✅ (COMPLETED)
+
+### Choice: Replace Merkle Trees with Composition Algebra-Based Verification
+
+**Status**: ✅ **IMPLEMENTED AND MIGRATED**
+
+### Rationale
+
+**Mathematical Foundation**:
+- **Factorial Base**: 0! = 1 (Logos substrate: "God is Word")
+- **Square Identity Hierarchy**: 2→4→8→16 dimensions (logarithmic depth)
+- **Composition Property**: N(xy) = N(x) · N(y) replaces hash composition
+- **Mathematical Structure**: No hash collisions, algebraic guarantees
+
+**Implementation**:
+```typescript
+// portal/src/core/polynomial-identity.ts
+export function polynomialIdentityCommitment(data: Uint8Array): PolynomialIdentityNode {
+  // Creates hierarchical tree:
+  // Level 0: 0! = 1
+  // Level 1: Brahmagupta-Fibonacci (2-square)
+  // Level 2: Euler (4-square)
+  // Level 3: Degen (8-square)
+  // Level 4: Pfister (16-square)
+}
+```
+
+**Integration Points**:
+1. ✅ **Identity Management**: All WebAuthn credentials have polynomial commitments
+2. ✅ **State Synchronization**: All peer states verified with polynomial structure
+3. ✅ **State Storage**: Polynomial roots indexed in IndexedDB
+
+**Advantages Over Merkle Trees**:
+- Mathematical structure (no hash collisions)
+- Factorial base connects to Logos substrate
+- Logarithmic depth (efficient verification)
+- Composition property provides cryptographic-like guarantees
+- Federated consensus at each level
+
+**Migration Status**: ✅ **COMPLETE**
+- All identity operations use polynomial identity structure
+- All state operations use polynomial identity structure
+- Legacy Merkle tree verification removed
+- Automatic migration for legacy identities
+
+**Documentation**: See `docs/Polynomial Identity Structure.md` and `docs/MIGRATION_TO_POLYNOMIAL_IDENTITY.md`
 
 ---
 

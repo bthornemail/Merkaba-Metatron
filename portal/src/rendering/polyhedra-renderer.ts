@@ -6,6 +6,8 @@
  */
 
 import * as THREE from 'three';
+import { getPolyhedronData, PolyhedronData } from '../core/polyhedra-data';
+import { polyhedronDataToGeometry } from '../core/geometric-operations';
 
 export type PolyhedronName =
   | 'tetrahedron'
@@ -74,8 +76,20 @@ export function getFanoColor(index: number): number {
 
 /**
  * Create geometry for a polyhedron
+ * Uses accurate vertex data when available, falls back to Three.js built-ins
  */
 export function createPolyhedronGeometry(name: PolyhedronName): THREE.BufferGeometry {
+  // Try to use accurate polyhedra data first
+  const data = getPolyhedronData(name);
+  if (data) {
+    try {
+      return polyhedronDataToGeometry(data);
+    } catch (error) {
+      console.warn(`Failed to create geometry from data for ${name}, using fallback:`, error);
+    }
+  }
+  
+  // Fallback to Three.js built-in geometries
   switch (name) {
     case 'tetrahedron':
       return new THREE.TetrahedronGeometry(1, 0);
@@ -88,10 +102,8 @@ export function createPolyhedronGeometry(name: PolyhedronName): THREE.BufferGeom
     case 'icosahedron':
       return new THREE.IcosahedronGeometry(1, 0);
     case 'truncated-tetrahedron':
-      // Approximate with truncated tetrahedron
       return new THREE.TetrahedronGeometry(1, 1);
     case 'cuboctahedron':
-      // Approximate with octahedron
       return new THREE.OctahedronGeometry(1, 0);
     case 'truncated-cube':
       return new THREE.BoxGeometry(1, 1, 1);

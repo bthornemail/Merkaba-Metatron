@@ -2,6 +2,7 @@
  * IndexedDB Storage for Logos State
  * 
  * Stores user state, polyhedra data, and conversation history
+ * Uses polynomial identity structure for state verification (replaces Merkle trees)
  */
 
 export interface UserState {
@@ -9,6 +10,7 @@ export interface UserState {
   currentPolyhedron: string;
   fanoPoint: string;
   timestamp: number;
+  polynomialRoot?: string;  // Polynomial identity commitment root
 }
 
 export interface ConversationEntry {
@@ -36,7 +38,8 @@ export class LogosStateDB {
 
         // Store for user state
         if (!db.objectStoreNames.contains('userState')) {
-          db.createObjectStore('userState', { keyPath: 'userId' });
+          const userStateStore = db.createObjectStore('userState', { keyPath: 'userId' });
+          userStateStore.createIndex('polynomialRoot', 'polynomialRoot', { unique: false });
         }
 
         // Store for polyhedra
@@ -72,10 +75,60 @@ export class LogosStateDB {
       currentPolyhedron: state.currentPolyhedron || 'point',
       fanoPoint: state.fanoPoint || 'e1',
       timestamp: Date.now(),
+      polynomialRoot: state.polynomialRoot,
       ...state
     };
 
     await store.put(userState);
+  }
+
+  /**
+   * Save polynomial identity commitment
+   */
+  async savePolynomialCommitment(userId: string, polynomialRoot: string): Promise<void> {
+    const db = await this.open();
+    const tx = db.transaction(['userState'], 'readwrite');
+    const store = tx.objectStore('userState');
+    
+    // Get existing state or create new
+    const existing = await this.getUserState(userId);
+    const userState: UserState = {
+      userId,
+      currentPolyhedron: existing?.currentPolyhedron || 'point',
+      fanoPoint: existing?.fanoPoint || 'e1',
+      timestamp: Date.now(),
+      polynomialRoot
+    };
+
+    await store.put(userState);
+  }
+
+  /**
+   * Get polynomial identity commitment
+   */
+  async getPolynomialCommitment(userId: string): Promise<string | null> {
+    const userState = await this.getUserState(userId);
+    return userState?.polynomialRoot || null;
+  }
+
+  /**
+   * Query user states by polynomial root
+   */
+  async getUserStatesByPolynomialRoot(polynomialRoot: string): Promise<UserState[]> {
+    const db = await this.open();
+    const tx = db.transaction(['userState'], 'readonly');
+    const store = tx.objectStore('userState');
+    const index = store.index('polynomialRoot');
+    
+    return new Promise((resolve, reject) => {
+      const request = index.getAll(polynomialRoot);
+      request.onsuccess = () => {
+        resolve(request.result || []);
+      };
+      request.onerror = () => {
+        reject(new Error('Failed to query by polynomial root'));
+      };
+    });
   }
 
   async getUserState(userId: string): Promise<UserState | null> {
@@ -135,4 +188,5 @@ export class LogosStateDB {
     });
   }
 }
+
 

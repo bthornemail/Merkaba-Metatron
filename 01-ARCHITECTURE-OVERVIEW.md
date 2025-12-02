@@ -46,6 +46,14 @@ The Merkaba-Metatron framework integrates 5 existing codebases into a unified n-
 │  │ │ • Theta-θ  │ • Minkowski│  • Embeddings│     consensus   │ │  │
 │  │ └────────────┴────────────┴──────────────┴─────────────────┘ │  │
 │  │                                                               │  │
+│  │ Polynomial Identity Structure (Replaces Merkle Trees):      │  │
+│  │ ┌──────────────────────────────────────────────────────────┐│  │
+│  │ │ 0! = 1 (factorial base) → Brahmagupta (2-square)         ││  │
+│  │ │ → Euler (4-square) → Degen (8-square) → Pfister (16)    ││  │
+│  │ │ Composition Property: N(xy) = N(x) · N(y)                 ││  │
+│  │ │ Used for: Identity verification, state synchronization  ││  │
+│  │ └──────────────────────────────────────────────────────────┘│  │
+│  │                                                               │  │
 │  │ Computational Scheme Theory (R5RS→Grothendieck):             │  │
 │  │ ┌──────────────────────────────────────────────────────────┐│  │
 │  │ │ Binding Algebra → Prime Ideals → Spec(R_Scheme)          ││  │
@@ -91,6 +99,13 @@ meta-log-db/
 │   │   ├── bipartite-bqf-validator.ts # 0D→7D BQF validation
 │   │   └── frontmatter-validator.ts   # Metadata consistency
 │   │
+│   ├── polynomial-identity/  # **NEW: Polynomial Identity Structure**
+│   │   ├── polynomial-identity.ts # Square identity functions
+│   │   ├── brahmagupta.ts     # 2-square identity
+│   │   ├── euler.ts           # 4-square identity
+│   │   ├── degen.ts           # 8-square identity (Fano)
+│   │   └── pfister.ts         # 16-square identity
+│   │
 │   └── rdf/               # Knowledge graph layer
 │       ├── triple-store.ts # RDF triple storage
 │       ├── sparql-parser.ts # Query parsing
@@ -100,6 +115,11 @@ meta-log-db/
 **Key Upgrade**:
 - Extend `e8/lattice.ts` with n-sphere projective operations
 - Add `validation/nsphere-projector.ts` for dimensional transformations
+- ✅ **COMPLETED**: Polynomial identity structure (`polynomial-identity.ts`) replaces Merkle trees
+  - Factorial base: 0! = 1 (Logos substrate)
+  - Square identity hierarchy: 2→4→8→16 dimensions
+  - Composition property: N(xy) = N(x) · N(y)
+  - Integrated with identity management and state synchronization
 
 ### 2. meta-log (Emacs Lisp - Natural Language Interface)
 
@@ -151,7 +171,32 @@ hyperbolic-geometric-neural-network/
 - Generalize `math/hyperbolic-arithmetic.ts` to n-dimensional operations
 - Implement `math/nsphere-operations.ts` for projective plane arithmetic
 
-### 4. computational-scheme-theory (Documentation - Theoretical Foundation)
+### 4. Portal Implementation (TypeScript - W3C Web Portal)
+
+**Role**: User-facing web portal with polynomial identity structure
+
+**Components**:
+```
+portal/
+├── src/
+│   ├── core/
+│   │   └── polynomial-identity.ts  # ✅ IMPLEMENTED: Square identities
+│   ├── crypto/
+│   │   └── webauthn.ts            # ✅ Identity with polynomial commitments
+│   ├── network/
+│   │   └── webrtc-peer.ts         # ✅ State sync with polynomial verification
+│   └── storage/
+│       └── state-db.ts            # ✅ Polynomial root storage
+```
+
+**Key Features**:
+- ✅ Polynomial identity structure (replaces Merkle trees)
+- ✅ Identity management with polynomial commitments
+- ✅ State synchronization with polynomial verification
+- ✅ WebRTC peer-to-peer federation
+- ✅ Fano plane-based consensus
+
+### 5. computational-scheme-theory (Documentation - Theoretical Foundation)
 
 **Role**: Mathematical specification for Layer 4 implementation
 
@@ -185,7 +230,7 @@ computational-scheme-theory/docs/
 - Implement H¹ cohomology calculator (validates H¹ = V(G) - k hypothesis)
 - Build Čech complex constructor for topological complexity
 
-### 5. axiomatically-guaranteed-sovereignty (TypeScript - Geometric Consensus)
+### 6. axiomatically-guaranteed-sovereignty (TypeScript - Geometric Consensus)
 
 **Role**: Layer 4 - Authority verification using geometry
 
@@ -299,6 +344,10 @@ const geometricConsensus = await validateGeometrically(
   transformVertex,
   context
 );
+
+// Polynomial identity verification (replaces Merkle proofs)
+const polynomialCommitment = polynomialIdentityCommitment(transformVertex);
+const isValid = verifyPolynomialCommitment(polynomialCommitment, transformVertex);
 ```
 
 ### Step 7: Event Emission (Layer 3)

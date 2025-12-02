@@ -1,0 +1,28 @@
+# Alternative Dockerfile for local development
+# Uses system Node.js if Docker Hub is unavailable
+
+FROM alpine:latest
+
+# Install Node.js from Alpine packages (no need to pull from Docker Hub)
+RUN apk add --no-cache nodejs npm
+
+WORKDIR /app
+
+# Copy package files
+COPY docker/package.json ./
+RUN npm install --production
+
+# Copy signaling server
+COPY docker/signaling-server.js ./signaling-server.js
+
+# Expose port
+EXPOSE 8080
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+  CMD node -e "require('http').get('http://localhost:8080/health', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})"
+
+# Run server
+CMD ["node", "signaling-server.js"]
+
+

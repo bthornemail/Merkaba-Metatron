@@ -222,3 +222,25 @@ export function arrayToOctonion(arr: number[]): Octonion {
   );
 }
 
+/**
+ * Alias for octonionAdd (for consistency)
+ */
+export function addOctonions(o1: Octonion, o2: Octonion): Octonion {
+  return octonionAdd(o1, o2);
+}
+
+/**
+ * Alias for octonionScale (for consistency)
+ */
+export function scaleOctonion(o: Octonion, scalar: number): Octonion {
+  return octonionScale(o, scalar);
+}
+
+/**
+ * Compute distance between two octonions
+ */
+export function octonionDistance(o1: Octonion, o2: Octonion): number {
+  const diff = octonionAdd(o1, octonionScale(o2, -1));
+  return octonionNorm(diff);
+}
+
