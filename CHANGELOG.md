@@ -5,6 +5,15 @@ All notable changes to the Merkaba-Metatron project.
 ## [Unreleased]
 
 ### Added
+- ✅ **CLI Tool** (`src/cli/merkaba-cli.ts`)
+  - Command-line interface for common operations
+  - Health check, demo, transform, project, decompose commands
+  - Easy-to-use CLI for quick operations
+- ✅ **Troubleshooting Guide** (`docs/TROUBLESHOOTING.md`)
+  - Common issues and solutions
+  - Error codes reference
+  - Performance tips
+  - Debug mode instructions
 - ✅ **H¹ Cohomology Client Interface** (`src/client/h1-cohomology-client.ts`)
   - Complete TypeScript API contract
   - Ready for Racket implementation integration

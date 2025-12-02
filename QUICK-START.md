@@ -73,6 +73,12 @@ Open browser to `http://localhost:3000`
 ## Verify Installation
 
 ```bash
+# Run health check (recommended)
+npm run health
+
+# Or use CLI
+npm run cli health
+
 # Run tests
 npm test
 

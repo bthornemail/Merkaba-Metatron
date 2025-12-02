@@ -16,6 +16,7 @@
     "demo": "ts-node src/demo/metaverse-demo.ts",
     "example:h1": "ts-node src/examples/h1-cohomology-example.ts",
     "health": "ts-node src/validation/system-health.ts",
+    "cli": "ts-node src/cli/merkaba-cli.ts",
     "lint": "eslint src --ext .ts",
     "clean": "rm -rf dist portal/dist"
   },

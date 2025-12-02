@@ -252,3 +252,5 @@ The goal is to implement a **modular testing framework** that validates the n-sp
 - **[IMPLEMENTATION-ROADMAP.md](IMPLEMENTATION-ROADMAP.md)** - Implementation roadmap
 - **[COMPLETION-SUMMARY.md](COMPLETION-SUMMARY.md)** - Completion summary
 - **[FINAL-STATUS.md](FINAL-STATUS.md)** - Final status report
+- **[docs/CLI-REFERENCE.md](docs/CLI-REFERENCE.md)** - CLI command reference
+- **[docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)** - Troubleshooting guide

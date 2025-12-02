@@ -437,10 +437,40 @@ console.log('Validation:', result.validation?.matches);
 
 See `docs/H1-COHOMOLOGY-DESIGN.md` for implementation specification.
 
+## CLI Tool
+
+Use the command-line interface for quick operations:
+
+```bash
+# Health check
+npm run cli health
+
+# Interactive demo
+npm run cli demo
+
+# Transform data
+npm run cli transform --from 3D --to 4D --data "1,2,3,0.5"
+
+# Project E8 to n-sphere
+npm run cli project --dim 4 --point "1,0,0,0,0,0,0,0"
+
+# Decompose into polytope
+npm run cli decompose --solid tetrahedron --level 2
+```
+
+## Troubleshooting
+
+See `docs/TROUBLESHOOTING.md` for:
+- Common issues and solutions
+- Error codes and meanings
+- Performance tips
+- Debug mode
+
 ## Next Steps
 
 - See `docs/INTEGRATION-GUIDE.md` for detailed integration patterns
 - See `src/examples/` for complete usage examples
 - See `PROGRESS.md` for implementation status
+- See `docs/TROUBLESHOOTING.md` for troubleshooting help
 - See `IMPLEMENTATION-SUMMARY.md` for component overview
 

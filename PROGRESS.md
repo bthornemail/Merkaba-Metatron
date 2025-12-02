@@ -1,7 +1,7 @@
 # Merkaba-Metatron Project Progress
 
 **Last Updated**: 2025-01-XX
-**Status**: 🚀 Implementation Phase (45% Complete)
+**Status**: 🚀 Implementation Phase (50% Complete)
 
 ## Completed Components ✅
 
@@ -116,6 +116,15 @@
   - `src/validation/system-health.ts` - Comprehensive health validation
   - Component status monitoring
   - Health report generation
+- ✅ CLI Tool
+  - `src/cli/merkaba-cli.ts` - Command-line interface
+  - Health check, demo, transform, project, decompose commands
+  - Easy-to-use CLI for common operations
+- ✅ Troubleshooting Guide
+  - `docs/TROUBLESHOOTING.md` - Common issues and solutions
+  - Error codes reference
+  - Performance tips
+  - Debug mode instructions
 
 ## In Progress 🚧
 
