@@ -6,7 +6,6 @@
 
 import { MCHFrameworkClient } from '../client/mch-framework-client';
 import { H1CohomologyClient } from '../client/h1-cohomology-client';
-import { MerkabaPrimitive } from '../types/mch-types';
 
 /**
  * Example 1: Simple Factorial

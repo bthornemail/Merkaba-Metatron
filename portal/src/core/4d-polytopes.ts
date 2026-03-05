@@ -178,3 +178,4 @@ export const CELL_600: Polytope4D = {
 };
 
 
+

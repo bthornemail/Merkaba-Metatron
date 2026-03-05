@@ -5,7 +5,7 @@
  */
 
 // Import types from H¹ cohomology client
-import type { ChainComplex, CechComplex } from '../client/h1-cohomology-client';
+import type { ChainComplex } from '../client/h1-cohomology-client';
 
 /**
  * Merkaba Primitive Types

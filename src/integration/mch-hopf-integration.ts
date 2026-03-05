@@ -43,8 +43,8 @@ export interface HopfLiftOperation {
 export function applyHopfLiftToComplex(
   complex: ChainComplex,
   fibrationType: HopfFibrationType,
-  layer: number,
-  primitive?: MerkabaPrimitive
+  _layer: number,
+  _primitive?: MerkabaPrimitive
 ): {
   complex: ChainComplex;
   bettiChange: BettiChange;
@@ -111,7 +111,7 @@ export function applyHopfLiftToComplex(
  */
 export function mapHopfToHomology(
   fibrationType: HopfFibrationType,
-  layer: number
+  _layer: number
 ): BettiChange {
   switch (fibrationType) {
     case HopfFibrationType.TRIVIAL_S1_TO_S1:
@@ -173,7 +173,7 @@ export function getHopfFibrationTypeForLayer(layer: number): HopfFibrationType {
  */
 export function computeChiralTransformation(
   complex: ChainComplex,
-  dextral: boolean = true
+  _dextral: boolean = true
 ): {
   complex: ChainComplex;
   bettiChange: BettiChange;
@@ -207,7 +207,7 @@ export async function bridgeHopfToRacket(
   complex: ChainComplex,
   fibrationType: HopfFibrationType,
   layer: number,
-  primitive?: MerkabaPrimitive
+  _primitive?: MerkabaPrimitive
 ): Promise<{
   complex: ChainComplex;
   bettiChange: BettiChange;

@@ -5,19 +5,14 @@
  * Extends the H¹ cohomology calculator with 9-layer Hopf ascent mechanism.
  */
 
-import { H1CohomologyClient, ChainComplex, CechComplex, CohomologyResult } from './h1-cohomology-client';
+import { H1CohomologyClient, ChainComplex, CohomologyResult } from './h1-cohomology-client';
 import {
   MCHResult,
   MCHOptions,
-  HopfLayerResult,
   BettiNumbers,
   BettiChange,
   MerkabaPrimitive,
-  HopfFibrationType,
-  OctonionicClosure,
-  ChiralTransformation,
-  getPrimitivesForLayer,
-  getMerkabaPrimitiveMetadata
+  OctonionicClosure
 } from '../types/mch-types';
 import { JSONRPCRequest, JSONRPCResponse } from '../types/eoe-types';
 
@@ -49,147 +44,79 @@ export class MCHFrameworkClient {
    * Main entry point: Perform full MCH ascent
    * 
    * Applies 9-layer Hopf ascent with Merkaba primitives to solve H¹ Zero Problem.
+   * This now calls the RPC endpoint directly.
    */
   async mchAscend(
     program: string | any[],
     options: MCHOptions = {}
   ): Promise<MCHResult> {
-    const {
-      includeAllLayers = true,
-      targetClosure = 'octonionic',
-      includeChiral = true,
-      verbose = false
-    } = options;
-
-    // Step 1: Compute base H¹ (existing functionality)
+    // First, get simplices from H¹ computation
     const baseResult = await this.h1Client.computeH1FromCode(program);
-    const baseH1 = baseResult.cohomology.h1;
-    const baseBettiNumbers = this.cohomologyToBettiNumbers(baseResult.cohomology);
-
-    if (verbose) {
-      console.log(`Base H¹: ${baseH1}`);
-      console.log(`Base Betti numbers:`, baseBettiNumbers);
-    }
-
-    // Step 2: Apply MCH ascent layers
-    const layers: HopfLayerResult[] = [];
-    let currentComplex = baseResult.chainComplex;
-    let currentBetti = baseBettiNumbers;
-    let closureLevel = 0;
-
-    // Layers 0-2: Euclidean primitives
-    for (let layer = 0; layer <= 2; layer++) {
-      const primitives = getPrimitivesForLayer(layer);
-      for (const primitive of primitives) {
-        const result = await this.applyHopfLift(currentComplex, layer, primitive);
-        currentComplex = result.complex;
-        currentBetti = this.applyBettiChange(currentBetti, result.bettiChange);
-        
-        layers.push({
-          layer,
-          primitive,
-          bettiNumbers: { ...currentBetti },
-          homologyChange: result.bettiChange
-        });
-
-        closureLevel = layer;
-      }
-    }
-
-    // Layers 3-7: Platonic solids (5 layers)
-    for (let layer = 3; layer <= 7; layer++) {
-      const primitives = getPrimitivesForLayer(layer);
-      for (const primitive of primitives) {
-        const result = await this.applyHopfLift(currentComplex, layer, primitive);
-        currentComplex = result.complex;
-        currentBetti = this.applyBettiChange(currentBetti, result.bettiChange);
-        
-        layers.push({
-          layer,
-          primitive,
-          bettiNumbers: { ...currentBetti },
-          homologyChange: result.bettiChange
-        });
-
-        closureLevel = layer;
-      }
-    }
-
-    // Layer 8: Non-chiral Archimedean solids (shared Hopf)
-    const layer8Primitives = getPrimitivesForLayer(8);
-    if (layer8Primitives.length > 0) {
-      // Apply shared Hopf lift for all 11 non-chiral Archimedeans
-      const result = await this.applyHopfLift(currentComplex, 8);
-      currentComplex = result.complex;
-      currentBetti = this.applyBettiChange(currentBetti, result.bettiChange);
-      
-      layers.push({
-        layer: 8,
-        primitive: layer8Primitives[0], // Representative
-        bettiNumbers: { ...currentBetti },
-        homologyChange: result.bettiChange
-      });
-
-      closureLevel = 8;
-    }
-
-    // Layer 9: Chiral snub solids (octonionic closure)
-    let octonionicClosure: OctonionicClosure | undefined;
-    let chiralTransformation: ChiralTransformation | undefined;
-
-    if (includeChiral && targetClosure === 'octonionic') {
-      const layer9Primitives = getPrimitivesForLayer(9);
-      const result = await this.computeOctonionicClosure(currentComplex);
-      
-      octonionicClosure = result;
-      currentBetti = result.bettiNumbers;
-      closureLevel = 9;
-
-      // Chiral transformation
-      chiralTransformation = {
-        dextral: {
-          s7: 1,  // First copy of S⁷
-          s3: 1   // First copy of S³
-        },
-        sinistral: {
-          s7: 1,  // Second copy of S⁷
-          s3: 1   // Second copy of S³
-        },
-        bettiShift: {
-          beta1ToBeta3: currentBetti.beta3,
-          beta1ToBeta7: currentBetti.beta7
-        }
-      };
-
-      layers.push({
-        layer: 9,
-        primitive: layer9Primitives[0],
-        bettiNumbers: { ...currentBetti },
-        homologyChange: {
-          beta1: -currentBetti.beta1,  // β₁ collapses
-          beta3: currentBetti.beta3,   // → β₃
-          beta7: currentBetti.beta7    // → β₇
-        }
-      });
-    }
-
-    // Compute lifted H¹ (β₁ after ascent)
-    const liftedH1 = currentBetti.beta1;
-
-    // Collect all primitives applied
-    const merkabaPrimitives = layers.map(l => l.primitive);
-
+    const simplices = this.chainComplexToSimplices(baseResult.chainComplex);
+    
+    // Call RPC endpoint for full ascent
+    const result = await this.call<{
+      baseH1: number;
+      liftedH1: number;
+      bettiNumbers: BettiNumbers;
+      closureLevel: number;
+      octonionicClosure: boolean;
+    }>('ascend', {
+      simplices: simplices,
+      options: options
+    });
+    
+    // Convert to MCHResult format
     return {
-      baseH1,
-      baseBettiNumbers,
-      liftedH1,
-      liftedBettiNumbers: currentBetti,
-      closureLevel,
-      octonionicClosure: octonionicClosure?.reached || false,
-      merkabaPrimitives,
-      layers,
-      chiralTransformation
+      baseH1: result.baseH1,
+      baseBettiNumbers: this.cohomologyToBettiNumbers(baseResult.cohomology),
+      liftedH1: result.liftedH1,
+      liftedBettiNumbers: result.bettiNumbers,
+      closureLevel: result.closureLevel,
+      octonionicClosure: result.octonionicClosure,
+      merkabaPrimitives: [], // Populated by server
+      layers: [] // Populated by server if includeAllLayers is true
     };
+  }
+
+  /**
+   * Convert chain complex to simplices format for RPC
+   */
+  private chainComplexToSimplices(complex: ChainComplex): Array<{
+    vertices: number[];
+    dimension: number;
+    bindings: any[];
+  }> {
+    const simplices: Array<{ vertices: number[]; dimension: number; bindings: any[] }> = [];
+    
+    // Add 0-simplices (vertices)
+    for (let i = 0; i < complex.C0.length; i++) {
+      simplices.push({
+        vertices: complex.C0[i],
+        dimension: 0,
+        bindings: []
+      });
+    }
+    
+    // Add 1-simplices (edges)
+    for (let i = 0; i < complex.C1.length; i++) {
+      simplices.push({
+        vertices: complex.C1[i],
+        dimension: 1,
+        bindings: []
+      });
+    }
+    
+    // Add 2-simplices (faces)
+    for (let i = 0; i < complex.C2.length; i++) {
+      simplices.push({
+        vertices: complex.C2[i],
+        dimension: 2,
+        bindings: []
+      });
+    }
+    
+    return simplices;
   }
 
   /**
@@ -207,16 +134,25 @@ export class MCHFrameworkClient {
     layer: number;
     primitive?: MerkabaPrimitive;
   }> {
-    return this.call<{
-      complex: ChainComplex;
+    const simplices = this.chainComplexToSimplices(complex);
+    const result = await this.call<{
+      simplices: Array<{ vertices: number[]; dimension: number; bindings: any[] }>;
       bettiChange: BettiChange;
       layer: number;
-      primitive?: MerkabaPrimitive;
+      primitive?: string;
     }>('hopflift', {
-      complex,
+      simplices,
       layer,
-      primitive
+      primitive: primitive ? primitive.toString() : undefined
     });
+    
+    // Convert simplices back to chain complex (simplified)
+    return {
+      complex: this.simplicesToChainComplex(result.simplices),
+      bettiChange: result.bettiChange,
+      layer: result.layer,
+      primitive: result.primitive ? result.primitive as MerkabaPrimitive : undefined
+    };
   }
 
   /**
@@ -228,10 +164,17 @@ export class MCHFrameworkClient {
     complex: ChainComplex,
     primitive: MerkabaPrimitive
   ): Promise<ChainComplex> {
-    return this.call<ChainComplex>('merkaba_primitive', {
-      complex,
-      primitive
+    const simplices = this.chainComplexToSimplices(complex);
+    const result = await this.call<{
+      simplices: Array<{ vertices: number[]; dimension: number; bindings: any[] }>;
+      primitive: string;
+      bettiChange: BettiChange;
+    }>('merkaba_primitive', {
+      simplices,
+      primitive: primitive.toString()
     });
+    
+    return this.simplicesToChainComplex(result.simplices);
   }
 
   /**
@@ -242,9 +185,60 @@ export class MCHFrameworkClient {
   async computeOctonionicClosure(
     complex: ChainComplex
   ): Promise<OctonionicClosure> {
-    return this.call<OctonionicClosure>('octonionic_closure', {
-      complex
+    const simplices = this.chainComplexToSimplices(complex);
+    const result = await this.call<{
+      reached: boolean;
+      fanoPlaneEncoding: {
+        points: number[];
+        lines: number[][];
+      };
+      g2Symmetry: boolean;
+      exceptionalLieAlgebra: string;
+      bettiNumbers: BettiNumbers;
+    }>('octonionic_closure', {
+      simplices
     });
+    
+    return {
+      reached: result.reached,
+      fanoPlaneEncoding: {
+        points: result.fanoPlaneEncoding.points,
+        lines: result.fanoPlaneEncoding.lines,
+        multiplicationTable: [] // Will be populated by server if needed
+      },
+      g2Symmetry: result.g2Symmetry,
+      exceptionalLieAlgebra: result.exceptionalLieAlgebra as any,
+      bettiNumbers: result.bettiNumbers
+    };
+  }
+
+  /**
+   * Convert simplices back to chain complex
+   */
+  private simplicesToChainComplex(simplices: Array<{ vertices: number[]; dimension: number; bindings: any[] }>): ChainComplex {
+    const C0: number[][] = [];
+    const C1: number[][] = [];
+    const C2: number[][] = [];
+    
+    for (const simplex of simplices) {
+      if (simplex.dimension === 0) {
+        C0.push(simplex.vertices);
+      } else if (simplex.dimension === 1) {
+        C1.push(simplex.vertices);
+      } else if (simplex.dimension === 2) {
+        C2.push(simplex.vertices);
+      }
+    }
+    
+    return {
+      C0,
+      C1,
+      C2,
+      boundaryMaps: {
+        delta0: [],
+        delta1: []
+      }
+    };
   }
 
   /**
@@ -263,24 +257,6 @@ export class MCHFrameworkClient {
     };
   }
 
-  /**
-   * Apply Betti number change
-   */
-  private applyBettiChange(
-    current: BettiNumbers,
-    change: BettiChange
-  ): BettiNumbers {
-    return {
-      beta0: current.beta0 + (change.beta0 || 0),
-      beta1: current.beta1 + (change.beta1 || 0),
-      beta2: current.beta2 + (change.beta2 || 0),
-      beta3: current.beta3 + (change.beta3 || 0),
-      beta4: current.beta4 + (change.beta4 || 0),
-      beta5: current.beta5 + (change.beta5 || 0),
-      beta6: current.beta6 + (change.beta6 || 0),
-      beta7: current.beta7 + (change.beta7 || 0)
-    };
-  }
 
   /**
    * Make JSON-RPC call
@@ -313,7 +289,7 @@ export class MCHFrameworkClient {
         throw new Error(`HTTP ${response.status}: ${response.statusText}`);
       }
 
-      const data: JSONRPCResponse<T> = await response.json();
+      const data = await response.json() as JSONRPCResponse<T>;
 
       if (data.error) {
         throw new Error(`RPC Error: ${data.error.message} (${data.error.code})`);

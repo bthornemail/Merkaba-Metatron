@@ -317,7 +317,7 @@ export class H1CohomologyClient {
         throw new Error(`HTTP ${response.status}: ${response.statusText}`);
       }
 
-      const data: JSONRPCResponse<T> = await response.json();
+      const data = await response.json() as JSONRPCResponse<T>;
 
       if (data.error) {
         throw new Error(`RPC Error: ${data.error.message} (${data.error.code})`);
